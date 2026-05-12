@@ -166,23 +166,31 @@ function setupRequestLogging(app: any, logger: Logger): void {
 }
 
 function setupSwagger(app: any, nodeEnv: string, port: number): void {
-  // Allow Swagger in production ONLY if explicitly enabled
   if (nodeEnv === 'production' && process.env.ENABLE_SWAGGER !== 'true') {
     return;
   }
 
   const config = new DocumentBuilder()
     .setTitle('Service Marketplace API')
+    .setDescription('Comprehensive API documentation for Service Marketplace Platform')
     .setVersion('1.0.0')
     .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
 
-  // You can keep it at /docs
-  SwaggerModule.setup('docs', app, document);
+  SwaggerModule.setup('docs', app, document, {
+    swaggerOptions: {
+      persistAuthorization: true,
+      displayRequestDuration: true,
+      filter: true,
+    },
+    customSiteTitle: 'Service Marketplace API Docs',
+    useGlobalPrefix: false, // Ensure Swagger is at /docs and not /api/docs
+  });
 
-  new Logger('Swagger').log(`Swagger: http://localhost:${port}/docs`);
+  const logger = new Logger('Swagger');
+  logger.log(`Swagger documentation available at: http://localhost:${port}/docs`);
 }
 
 // function setupSwagger(app: any, nodeEnv: string, port: number): void {

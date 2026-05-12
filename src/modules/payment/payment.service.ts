@@ -149,7 +149,7 @@ export class PaymentService {
         if (!payment) throw new BadRequestException('Payment not found');
 
         // SSL Verify API
-        const url = `https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php?val_id=${val_id}&store_id=${process.env.SSLCZ_STORE_ID}&store_passwd=${process.env.SSLCZ_STORE_PASSWORD}&format=json`;
+        const url = `https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php?val_id=${val_id}&store_id=${process.env.SSLCOMMERZ_STORE_ID}&store_passwd=${process.env.SSLCOMMERZ_STORE_PASSWORD}&format=json`;
 
         const { data } = await axios.get(url);
 
@@ -164,7 +164,7 @@ export class PaymentService {
                     valId: val_id,
                     bankTranId: data.bank_tran_id,
                     cardType: data.card_type,
-                    gatewayData: data,
+                    gatewayResponse: data,
                 },
             });
 

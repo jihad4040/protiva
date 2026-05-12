@@ -2,9 +2,9 @@ import 'dotenv/config';
 import { defineConfig } from "prisma/config";
 
 export default defineConfig({
-  schema: "./schema.prisma",
+  schema: "./prisma/schema.prisma",
   migrations: {
-    path: "./migrations",
+    path: "./prisma/migrations",
     seed: "npx ts-node -P prisma/seeds/tsconfig.seed.json prisma/seeds/index.ts",
   },
   datasource: {

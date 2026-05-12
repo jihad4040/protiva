@@ -16,21 +16,15 @@ export class EmailService {
     if (!env) {
       throw new Error('Environment configuration (env) is not loaded properly');
     }
-
     this.transporter = nodemailer.createTransport({
-      host: env.EMAIL_HOST,
-      port: Number(env.EMAIL_PORT),
-      secure: Number(env.EMAIL_PORT) === 465,
+      service: 'gmail',
       auth: {
         user: env.EMAIL_USER,
         pass: env.EMAIL_PASSWORD,
       },
-      tls: {
-        rejectUnauthorized: false,
-      },
     });
 
-    this.verifyConnection();
+    // this.verifyConnection();
   }
 
   private async verifyConnection() {
